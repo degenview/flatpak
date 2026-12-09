@@ -2,7 +2,7 @@ name: Publish
 
 # Builds the signed Flatpak repo from the app's releases and deploys it to GitHub Pages
 # (https://flatpak.degenview.app). It pulls: nothing in degenview/degenview holds a token for this
-# repo. Runs every six hours, on a push to `main` that changes what gets published (the page, the
+# repo. Runs every hour, on a push to `main` that changes what gets published (the page, the
 # scripts, the config: such a push always publishes, even when no release changed), and by hand
 # (`force` publishes even when nothing changed).
 #
@@ -12,7 +12,7 @@ name: Publish
 #   deploy             publishes the result to Pages
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "17 * * * *"
   push:
     branches: [main]
     paths:
